@@ -1,5 +1,6 @@
 'use strict'
 // Online ko'rish nusxasi: sahifalar oldindan yig'ilgan, server va baza yo'q.
+const VERSIYA = new URL(document.currentScript.src).search
 const PAROL = 'amaliyot'
 const ROLLAR = [
   ['talaba3', 'Talaba, bugun amaliyot kuni'], ['talaba', 'Talaba, ikki haftalik ishlari bor'], ['talaba5', 'Talaba, amaliyoti tugagan'], ['talaba2', 'Talaba, arizasi kutilmoqda'], ['talaba4', 'Talaba, boshqa kafedra'],
@@ -39,7 +40,7 @@ async function chiz() {
     if (xotira.ol('kirgan') !== 'ha') return location.replace('#')
     if (joriy !== login) {
       const men = ++navbat; ekran.innerHTML = '<p class="yuk">Kabinet yuklanmoqda…</p>'
-      const k = await yukla(`rol-${login}.json`); if (men !== navbat) return
+      const k = await yukla(`rol-${login}.json` + VERSIYA); if (men !== navbat) return
       kabinet = k; joriy = login
     } else navbat++
     const s = kabinet.s[yol]
