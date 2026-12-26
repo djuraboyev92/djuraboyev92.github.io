@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://djuraboyev92.github.io/sitemap.xml
