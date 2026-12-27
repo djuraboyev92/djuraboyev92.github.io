@@ -1,0 +1,1 @@
+import{i as n,n as r}from"./GF57XEXQ.js";import{d as i}from"./QB5LUNXU.js";i();var o={chiz:async()=>{},och:async()=>{}},l=t=>async(...c)=>{r.kerak=!1;try{let a=await t(...c);return r.kerak&&await o.chiz(),a}catch(a){return a instanceof n?(await o.och(a.yol),{}):(console.error(a),{xato:"Amal bajarilmadi. Sahifani yangilab, qayta urinib ko‘ring."})}};export{o as a,l as b};
