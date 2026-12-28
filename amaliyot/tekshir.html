@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hujjatni tekshirish · Amaliyot OTM, sinov</title><meta name="robots" content="noindex"><meta name="theme-color" content="#080a24"><link rel="icon" href="belgi.svg">
+<script>try{if(localStorage.getItem('mavzu')==='yorug')document.documentElement.dataset.mavzu='yorug'}catch(e){}</script>
+<link rel="stylesheet" href="uslub.css?v=my7sro6t">
+</head>
+<body class="shrift-matn shrift-sarlavha">
+<main class="tekshir" id="t"><span class="belgi"><i aria-hidden="true"></i>Amaliyot OTM</span><section class="blok"><h1>Tekshirilmoqda…</h1></section></main>
+<script type="module">
+const el = (t, c, ...q) => { const e = document.createElement(t); if (c) e.className = c; e.append(...q); return e }
+const NAT = { kuchda: ['Shartnoma kuchda', 'Hamma tomon imzolagan.', 'var(--yashil)', 'M5 12.5l4.5 4.5L19 7.5'], imzolanmoqda: ['Hali kuchga kirmagan', 'Hamma tomon imzolamagan.', 'var(--sariq)', 'M12 7v6M12 17h.01'], bekor: ['Shartnoma bekor qilingan', 'Bu hujjat endi amal qilmaydi.', 'var(--qizil)', 'M7 7l10 10M17 7L7 17'] }
+const t = document.querySelector('#t'), belgi = t.firstElementChild
+const dl = q => el('dl', '', ...q.flatMap(([a, b]) => [el('dt', '', a), el('dd', '', b)]))
+try {
+  const u = Uint8Array.from(atob(location.hash.slice(1).replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))
+  const x = JSON.parse(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text())
+  const [raqam, tur, talaba, tashkilot, muddat, tuzilgan, kod, holat, imzolar] = x, r = NAT[holat]
+  const n = el('section', 'blok natija'); n.style.setProperty('--rang', r[2]); n.innerHTML = `<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${r[3]}"/></svg></i>`; n.append(el('div', '', el('h1', '', r[0]), el('p', '', r[1])))
+  t.replaceChildren(belgi, n, el('section', 'blok', dl([['Shartnoma', '№ ' + raqam], ['Turi', tur], ['Talaba', talaba], ['Tashkilot', tashkilot], ['Amaliyot muddati', muddat], ['Tuzilgan', tuzilgan], ['Noyob raqam', kod.match(/.{4}/g).join('-')]])),
+    el('section', 'blok', el('h2', '', 'Imzolar'), dl(imzolar.map(([a, b]) => [a, b || 'Imzolanmagan']))),
+    el('p', 'izoh', 'Bu sinov nusxasi: ismlar o‘ylab topilgan, ma’lumot QR kodning o‘zidan o‘qildi va QR chizilgan paytdagi holatni ko‘rsatadi. Asl platformada QR shartnomaning to‘liq matnini universitet bazasidan ochadi.'))
+} catch {
+  t.replaceChildren(belgi, el('section', 'blok', el('h1', '', 'Hujjat o‘qilmadi'), el('p', 'izoh', 'QR kodni to‘liq skanerlang yoki kamerani yaqinroq tuting.')))
+}
+</script>
+</body></html>
