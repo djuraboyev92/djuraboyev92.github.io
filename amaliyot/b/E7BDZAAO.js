@@ -1,0 +1,1 @@
+import{s as r}from"./KF4G3HVI.js";import{d as i}from"./QB5LUNXU.js";i();async function o(){let t=globalThis.sinovMuhiti.SAYT_MANZIL?.trim();return t?t.startsWith("http")?t.replace(/\/+$/,""):`https://${t}`:`http://${(await r()).get("host")??"localhost"}`}export{o as a};

@@ -1,0 +1,1 @@
+import{h as l}from"./THQXAAUQ.js";import{a}from"./2DY32EAZ.js";import"./FOWA3PBA.js";import{l as t}from"./KF4G3HVI.js";import{d as r}from"./QB5LUNXU.js";r();async function i(){let o=await l();t(o.rollar.length?a[o.rollar[0]].yol:"/ruxsat-yoq")}export{i as default};
